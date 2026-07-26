@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title><%= titulo %> · Gastos</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark" aria-hidden="true">$</span>
+        <span class="brand-name">Gastos</span>
+      </a>
+      <nav class="nav">
+        <% if (usuario) { %>
+          <a class="nav-link" href="/dashboard">Panel</a>
+          <a class="nav-link" href="/gastos">Gastos</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <span class="nav-user" title="<%= usuario.nombre %>"><%= usuario.nombre %></span>
+          <form action="/logout" method="POST" class="nav-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button type="submit" class="btn btn-ghost btn-sm">Salir</button>
+          </form>
+        <% } else { %>
+          <a class="nav-link" href="/login">Iniciar sesion</a>
+          <a class="btn btn-primary btn-sm" href="/register">Crear cuenta</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <% if (flash) { %>
+      <div class="alert alert-<%= flash.tipo %>" role="status"><%= flash.msg %></div>
+    <% } %>
+    <%- body %>
+  </main>
+
+  <footer class="appfoot">
+    <span>Examen 1 · Desarrollo Web 2</span>
+    <span class="appfoot-stack">Express · TypeScript · SQLite</span>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

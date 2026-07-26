@@ -1,0 +1,58 @@
+<div class="form-page">
+  <a href="/dashboard" class="back-link">&larr; Volver al panel</a>
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h1 class="card-title"><%= esEdicion ? "Editar gasto" : "Nuevo gasto" %></h1>
+        <p class="card-sub"><%= esEdicion ? "Actualiza los datos de este gasto." : "Registra en que se fue tu dinero." %></p>
+      </div>
+    </div>
+
+    <% if (typeof error !== "undefined" && error) { %>
+      <div class="alert alert-error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="<%= accion %>" method="POST" class="stack-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <div class="field">
+        <label class="field-label" for="descripcion">Descripcion</label>
+        <input id="descripcion" class="input" type="text" name="descripcion"
+               placeholder="Ej. Supermercado" value="<%= gasto.descripcion || '' %>" required />
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="monto">Monto</label>
+          <div class="input-money">
+            <span class="input-prefix" aria-hidden="true">$</span>
+            <input id="monto" class="input mono" type="number" name="monto"
+                   step="0.01" min="0.01" placeholder="0.00"
+                   value="<%= gasto.monto || '' %>" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fecha">Fecha</label>
+          <input id="fecha" class="input" type="date" name="fecha"
+                 value="<%= gasto.fecha || '' %>" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="categoria">Categoria</label>
+        <select id="categoria" class="input" name="categoria">
+          <% categorias.forEach(function(cat) { %>
+            <option value="<%= cat %>" <%= gasto.categoria === cat ? "selected" : "" %>><%= cat %></option>
+          <% }); %>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          <%= esEdicion ? "Guardar cambios" : "Agregar gasto" %>
+        </button>
+        <a href="/dashboard" class="btn btn-ghost">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

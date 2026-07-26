@@ -1,0 +1,41 @@
+<div class="auth">
+  <div class="auth-card card">
+    <div class="auth-head">
+      <span class="brand-mark brand-mark--lg" aria-hidden="true">$</span>
+      <h1 class="auth-title">Crea tu cuenta</h1>
+      <p class="auth-sub">Empieza a controlar tu dinero en un minuto.</p>
+    </div>
+
+    <% if (typeof error !== "undefined" && error) { %>
+      <div class="alert alert-error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/register" method="POST" class="stack-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div class="field">
+        <label class="field-label" for="nombre">Nombre</label>
+        <input id="nombre" class="input" type="text" name="nombre"
+               placeholder="Tu nombre" value="<%= datos.nombre || '' %>" required />
+      </div>
+      <div class="field">
+        <label class="field-label" for="email">Email</label>
+        <input id="email" class="input" type="email" name="email"
+               placeholder="tu@correo.com" value="<%= datos.email || '' %>" required />
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="password">Contrasena</label>
+          <input id="password" class="input" type="password" name="password" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="password2">Repetir</label>
+          <input id="password2" class="input" type="password" name="password2" required />
+        </div>
+      </div>
+      <p class="field-hint">Minimo 6 caracteres.</p>
+      <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+    </form>
+
+    <p class="auth-foot">Ya tienes cuenta? <a href="/login">Inicia sesion</a>.</p>
+  </div>
+</div>

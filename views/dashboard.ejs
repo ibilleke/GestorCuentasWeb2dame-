@@ -1,0 +1,121 @@
+<%
+  const pct = salario > 0 ? Math.min((total / salario) * 100, 100) : 0;
+  const over = salario > 0 && total > salario;
+  const budgetClass = over ? "is-over" : pct >= 75 ? "is-warn" : "is-ok";
+  let caption;
+  if (salario <= 0) caption = "Agrega tu ingreso para calcular tu balance.";
+  else if (over) caption = "Te pasaste de tu presupuesto este periodo.";
+  else caption = "Vas dentro de tu presupuesto.";
+%>
+
+<section class="hero">
+  <div class="hero-balance">
+    <p class="eyebrow">Balance disponible</p>
+    <p class="hero-amount mono <%= balance >= 0 ? 'is-pos' : 'is-neg' %>">
+      <%= balance < 0 ? "-" : "" %>$<%= Math.abs(balance).toFixed(2) %>
+    </p>
+    <p class="hero-caption"><%= caption %></p>
+  </div>
+
+  <div class="hero-budget">
+    <div class="budget-head">
+      <span class="eyebrow">Gastado del salario</span>
+      <span class="mono budget-pct"><%= pct.toFixed(0) %>%</span>
+    </div>
+    <div class="budget-track">
+      <div class="budget-fill <%= budgetClass %>" style="width: <%= pct %>%"></div>
+    </div>
+    <div class="budget-foot">
+      <span class="mono"><%= "$" + total.toFixed(2) %></span>
+      <span class="muted">de <%= "$" + salario.toFixed(2) %></span>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span class="stat-label">Ingreso mensual</span>
+    <span class="stat-value mono"><%= "$" + salario.toFixed(2) %></span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Total gastado</span>
+    <span class="stat-value mono"><%= "$" + total.toFixed(2) %></span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Gastos registrados</span>
+    <span class="stat-value mono"><%= cantidad %></span>
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Ingreso mensual</h2>
+      <p class="card-sub">Define tu salario para medir tus gastos contra el.</p>
+    </div>
+  </div>
+  <form action="/salario" method="POST" class="inline-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="field field-grow">
+      <label class="field-label" for="salario">Salario</label>
+      <div class="input-money">
+        <span class="input-prefix" aria-hidden="true">$</span>
+        <input id="salario" class="input mono" type="number" name="salario"
+               step="0.01" min="0" value="<%= salario %>" required />
+      </div>
+    </div>
+    <button type="submit" class="btn">Guardar</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Mis gastos</h2>
+      <p class="card-sub"><%= cantidad %> <%= cantidad === 1 ? "gasto" : "gastos" %> registrados</p>
+    </div>
+    <a href="/gastos/nuevo" class="btn btn-primary">Nuevo gasto</a>
+  </div>
+
+  <% if (gastos.length === 0) { %>
+    <div class="empty">
+      <p class="empty-title">Aun no registras gastos</p>
+      <p class="empty-sub">Agrega el primero para ver a donde va tu dinero.</p>
+      <a href="/gastos/nuevo" class="btn btn-primary">Agregar gasto</a>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripcion</th>
+            <th>Categoria</th>
+            <th class="right">Monto</th>
+            <th class="right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% gastos.forEach(function(g) { %>
+            <tr>
+              <td class="mono nowrap muted"><%= g.fecha %></td>
+              <td class="td-desc"><%= g.descripcion %></td>
+              <td><span class="chip" data-cat="<%= g.categoria %>"><%= g.categoria %></span></td>
+              <td class="right mono nowrap amount"><%= "$" + g.monto.toFixed(2) %></td>
+              <td class="right">
+                <div class="row-actions">
+                  <a href="/gastos/<%= g.id %>/editar" class="btn btn-ghost btn-sm">Editar</a>
+                  <form action="/gastos/<%= g.id %>?_method=DELETE" method="POST"
+                        class="inline" data-confirm="Eliminar este gasto?">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>

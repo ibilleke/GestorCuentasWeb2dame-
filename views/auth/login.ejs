@@ -1,0 +1,29 @@
+<div class="auth">
+  <div class="auth-card card">
+    <div class="auth-head">
+      <span class="brand-mark brand-mark--lg" aria-hidden="true">$</span>
+      <h1 class="auth-title">Bienvenido de vuelta</h1>
+      <p class="auth-sub">Inicia sesion para administrar tus gastos.</p>
+    </div>
+
+    <% if (typeof error !== "undefined" && error) { %>
+      <div class="alert alert-error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="POST" class="stack-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div class="field">
+        <label class="field-label" for="email">Email</label>
+        <input id="email" class="input" type="email" name="email"
+               placeholder="tu@correo.com" value="<%= datos.email || '' %>" required />
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">Contrasena</label>
+        <input id="password" class="input" type="password" name="password" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    </form>
+
+    <p class="auth-foot">No tienes cuenta? <a href="/register">Crea una</a>.</p>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h1 class="card-title">Mis gastos</h1>
+      <p class="card-sub"><%= gastos.length %> <%= gastos.length === 1 ? "gasto" : "gastos" %> registrados</p>
+    </div>
+    <a href="/gastos/nuevo" class="btn btn-primary">Nuevo gasto</a>
+  </div>
+
+  <% if (gastos.length === 0) { %>
+    <div class="empty">
+      <p class="empty-title">Aun no registras gastos</p>
+      <p class="empty-sub">Agrega el primero para ver a donde va tu dinero.</p>
+      <a href="/gastos/nuevo" class="btn btn-primary">Agregar gasto</a>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripcion</th>
+            <th>Categoria</th>
+            <th class="right">Monto</th>
+            <th class="right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% gastos.forEach(function(g) { %>
+            <tr>
+              <td class="mono nowrap muted"><%= g.fecha %></td>
+              <td class="td-desc"><%= g.descripcion %></td>
+              <td><span class="chip" data-cat="<%= g.categoria %>"><%= g.categoria %></span></td>
+              <td class="right mono nowrap amount"><%= "$" + g.monto.toFixed(2) %></td>
+              <td class="right">
+                <div class="row-actions">
+                  <a href="/gastos/<%= g.id %>/editar" class="btn btn-ghost btn-sm">Editar</a>
+                  <form action="/gastos/<%= g.id %>?_method=DELETE" method="POST"
+                        class="inline" data-confirm="Eliminar este gasto?">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
