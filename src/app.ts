@@ -33,6 +33,10 @@ app.set("views", path.join(ROOT, "views"));
 app.use(expressLayouts);
 app.set("layout", "layout");
 
+// Formato de dinero: sin decimales cuando el monto es entero; con 2 cuando hace falta.
+app.locals.money = (n: number): string =>
+  Number.isInteger(n) ? String(n) : n.toFixed(2);
+
 // --- Middlewares base ---
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 app.use(express.static(path.join(ROOT, "public")));

@@ -12,7 +12,7 @@
   <div class="hero-balance">
     <p class="eyebrow">Balance disponible</p>
     <p class="hero-amount mono <%= balance >= 0 ? 'is-pos' : 'is-neg' %>">
-      <%= balance < 0 ? "-" : "" %>$<%= Math.abs(balance).toFixed(2) %>
+      <%= balance < 0 ? "-" : "" %>$<%= money(Math.abs(balance)) %>
     </p>
     <p class="hero-caption"><%= caption %></p>
   </div>
@@ -26,8 +26,8 @@
       <div class="budget-fill <%= budgetClass %>" style="width: <%= pct %>%"></div>
     </div>
     <div class="budget-foot">
-      <span class="mono"><%= "$" + total.toFixed(2) %></span>
-      <span class="muted">de <%= "$" + salario.toFixed(2) %></span>
+      <span class="mono"><%= "$" + money(total) %></span>
+      <span class="muted">de <%= "$" + money(salario) %></span>
     </div>
   </div>
 </section>
@@ -35,11 +35,11 @@
 <section class="stats">
   <div class="stat">
     <span class="stat-label">Ingreso mensual</span>
-    <span class="stat-value mono"><%= "$" + salario.toFixed(2) %></span>
+    <span class="stat-value mono"><%= "$" + money(salario) %></span>
   </div>
   <div class="stat">
     <span class="stat-label">Total gastado</span>
-    <span class="stat-value mono"><%= "$" + total.toFixed(2) %></span>
+    <span class="stat-value mono"><%= "$" + money(total) %></span>
   </div>
   <div class="stat">
     <span class="stat-label">Gastos registrados</span>
@@ -101,7 +101,7 @@
               <td class="mono nowrap muted"><%= g.fecha %></td>
               <td class="td-desc"><%= g.descripcion %></td>
               <td><span class="chip" data-cat="<%= g.categoria %>"><%= g.categoria %></span></td>
-              <td class="right mono nowrap amount"><%= "$" + g.monto.toFixed(2) %></td>
+              <td class="right mono nowrap amount"><%= "$" + money(g.monto) %></td>
               <td class="right">
                 <div class="row-actions">
                   <a href="/gastos/<%= g.id %>/editar" class="btn btn-ghost btn-sm">Editar</a>

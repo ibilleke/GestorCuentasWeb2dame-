@@ -31,7 +31,7 @@
               <td class="mono nowrap muted"><%= g.fecha %></td>
               <td class="td-desc"><%= g.descripcion %></td>
               <td><span class="chip" data-cat="<%= g.categoria %>"><%= g.categoria %></span></td>
-              <td class="right mono nowrap amount"><%= "$" + g.monto.toFixed(2) %></td>
+              <td class="right mono nowrap amount"><%= "$" + money(g.monto) %></td>
               <td class="right">
                 <div class="row-actions">
                   <a href="/gastos/<%= g.id %>/editar" class="btn btn-ghost btn-sm">Editar</a>

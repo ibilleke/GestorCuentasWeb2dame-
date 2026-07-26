@@ -119,9 +119,10 @@ describe("CRUD de gastos", () => {
     await crearGasto(agent, { descripcion: "Renta", monto: 300 });
 
     const dash = await agent.get("/dashboard");
-    assert.match(dash.text, /1000\.00/); // salario
-    assert.match(dash.text, /300\.00/); // total gastado
-    assert.match(dash.text, /700\.00/); // balance
+    assert.match(dash.text, /\$1000\b/); // salario, sin decimales
+    assert.match(dash.text, /\$300\b/); // total gastado
+    assert.match(dash.text, /\$700\b/); // balance
+    assert.doesNotMatch(dash.text, /\.00/); // enteros no muestran .00
   });
 
   test("aislamiento: un usuario no puede borrar el gasto de otro", async () => {
